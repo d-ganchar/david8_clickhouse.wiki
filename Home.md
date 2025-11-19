@@ -1,1 +1,56 @@
-Welcome to the david8_clickhouse wiki!
+To init ClickHouse query builder:
+
+```python
+from david8_clickhouse import get_qb
+
+qb = get_qb()
+```
+
+**Implementations:**
+
+### [ARRAY JOIN](https://clickhouse.com/docs/sql-reference/statements/select/array-join)
+
+```python
+from david8.expressions import col, val
+from david8_clickhouse import get_qb
+from david8_clickhouse.joins import array_join, left_array_join
+
+query = (
+    qb
+    .select('column', 'array_column')
+    .from_table('table_name')
+    .join(array_join('array_column'))
+)
+
+print(query.get_sql())
+# SELECT column, array_column FROM table_name ARRAY JOIN array_column
+query = (
+    qb
+    .select('column', 'array_column', 'array_column2')
+    .from_table('table_name')
+    .join(left_array_join(
+        col('array_column').as_('alias1'),
+        col('array_column2').as_('alias2'))
+    )
+)
+
+print(query.get_sql())
+# SELECT column, array_column, array_column2 FROM table_name LEFT ARRAY JOIN array_column AS alias1, array_column2 AS alias2
+```
+
+### String functions
+[functions_str.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_str.py) module implements functions for string manipulation (or string operations). [concatWithSeparator](https://clickhouse.com/docs/sql-reference/functions/string-functions#concatWithSeparator) example:
+
+```python
+from david8.expressions import val
+from david8_clickhouse.functions_str import concat_with_separator
+
+query = (
+    qb
+    .select(concat_with_separator(val('sep_'), 'col1', 1, 'col2', 0.5, val('static_value')).as_('alias'))
+    .from_table('table_name')
+)
+
+print(query.get_sql())
+# SELECT concatWithSeparator('sep_', col1, '1', col2, '0.5', 'static_value') AS alias FROM table_name
+```
