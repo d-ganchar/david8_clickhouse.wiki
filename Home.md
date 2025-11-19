@@ -47,7 +47,16 @@ from david8_clickhouse.functions_str import concat_with_separator
 
 query = (
     qb
-    .select(concat_with_separator(val('sep_'), 'col1', 1, 'col2', 0.5, val('static_value')).as_('alias'))
+    .select(
+        concat_with_separator(
+            val('sep_'),
+            'col1',
+            1,
+            'col2',
+            0.5,
+            val('static_value')
+        ).as_('alias')
+    )
     .from_table('table_name')
 )
 
