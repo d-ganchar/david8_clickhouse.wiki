@@ -1,0 +1,6 @@
+[![Coverage Status](https://img.shields.io/coveralls/d-ganchar/david8_clickhouse/badge.svg?branch=master&logo=google-analytics)](https://coveralls.io/github/d-ganchar/david8_clickhouse?branch=master)
+[![PyPi](https://img.shields.io/pypi/v/david8_clickhouse.svg?logo=pypi&logoColor=FFE200)](https://pypi.org/project/david8_clickhouse/)
+[![Python versions](https://img.shields.io/pypi/pyversions/david8_clickhouse.svg?logo=python&logoColor=81B441)](https://github.com/d-ganchar/david8_clickhouse/blob/main/pyproject.toml)
+[![Total downloads](https://static.pepy.tech/badge/david8_clickhouse)](https://www.pepy.tech/projects/david8_clickhouse)
+[![Monthly downloads](https://img.shields.io/pypi/dm/david8_clickhouse.svg?logo=docusign&logoColor=FFE200)](https://www.pepy.tech/projects/david8_clickhouse)
+[![Code size](https://img.shields.io/github/languages/code-size/d-ganchar/david8_clickhouse.svg?logo=Dropbox&logoColor=ACD2F6)](https://github.com/d-ganchar/david8_clickhouse/tree/master/david8_clickhouse)
