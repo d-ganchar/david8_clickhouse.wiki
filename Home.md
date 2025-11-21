@@ -45,7 +45,7 @@ print(query.get_sql())
 from david8.expressions import val
 from david8_clickhouse.functions_str import concat_with_separator
 
-query = (
+(
     qb
     .select(
         concat_with_separator(
@@ -58,8 +58,8 @@ query = (
         ).as_('alias')
     )
     .from_table('table_name')
-)
-
-print(query.get_sql())
+).get_sql()
 # SELECT concatWithSeparator('sep_', col1, '1', col2, '0.5', 'static_value') AS alias FROM table_name
 ```
+
+For other examples see [test_functions_str.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_str.py)
