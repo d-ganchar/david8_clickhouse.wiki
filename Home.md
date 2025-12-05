@@ -89,3 +89,6 @@ qb.select(multi_if(
 # SELECT multiIf(status = %(p1)s, new_status, status = %(p2)s, 'legacy', status)
 # {'p1': 'unknown', 'p2': 'old_status'}
 ```
+
+### etc
+- [test_cast](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_cast.py)
