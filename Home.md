@@ -69,3 +69,23 @@ from david8_clickhouse.functions_str import concat_with_separator
 ```
 
 For other examples see [test_functions_str.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_str.py)
+
+### [FINAL Modifier](https://clickhouse.com/docs/sql-reference/statements/select/from#final-modifier)
+
+```python
+qb.select('name').from_table('events', final=True)  # SELECT name FROM events FINAL
+```
+
+### Conditional Functions
+
+see [functions_conditional.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_conditional.py) module and [test_functions_conditional.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_conditional.py). `multiIf` example:
+
+```python
+qb.select(multi_if(
+    (eq('status', 'unknown'), 'new_status'),
+    (eq('status', 'old_status'), val('legacy')),
+    else_='status',
+))
+# SELECT multiIf(status = %(p1)s, new_status, status = %(p2)s, 'legacy', status)
+# {'p1': 'unknown', 'p2': 'old_status'}
+```
