@@ -1,3 +1,9 @@
+To install:
+
+```bash
+$ pip install david8-clickhouse
+```
+
 To init ClickHouse query builder:
 
 ```python
