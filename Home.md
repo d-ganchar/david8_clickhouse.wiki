@@ -94,3 +94,4 @@ qb.select(multi_if(
 - Dictionaries functions - [test_functions_dict](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_dict.py)
 - Dates and times functions - [test_functions_dates_times](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_dates_times.py)
 - [test_cast](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_cast.py)
+- [Issues](https://github.com/d-ganchar/david8_clickhouse/issues) / [Milestones](https://github.com/d-ganchar/david8_clickhouse/milestones)
