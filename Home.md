@@ -66,6 +66,13 @@ query = (qb
 # AS SELECT name, created_at FROM events',
 ```
 
+### [Dropping Partitions](https://clickhouse.com/docs/managing-data/drop_partition)
+
+```python
+qb.drop_partitions('events', ['2026-01-01', '2026-01-02'], 'raw', on_cluster='{cluster}')
+# ALTER TABLE raw.events ON CLUSTER {cluster} DROP PARTITION '2026-01-01', DROP PARTITION '2026-01-02',
+```
+
 ### String functions
 [functions_str.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_str.py) module implements functions for string manipulation (or string operations). [concatWithSeparator](https://clickhouse.com/docs/sql-reference/functions/string-functions#concatWithSeparator) example:
 
