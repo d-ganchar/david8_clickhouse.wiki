@@ -44,6 +44,28 @@ print(query.get_sql())
 # SELECT column, array_column, array_column2 FROM table_name LEFT ARRAY JOIN array_column AS alias1, array_column2 AS alias2
 ```
 
+### [Create Table](https://clickhouse.com/docs/sql-reference/statements/create/table)
+
+```python
+query = (qb
+    .create_table_as(
+       qb.select('name', 'created_at').from_table('events'),
+       'events_copy',
+       'maintenance'
+    )
+    .order_by('created_at', 'name')
+    .partition_by(to_date('created_at'), 'name')
+    .on_cluster('{cluster}')
+    .engine('MergeTree')
+)
+
+# CREATE TABLE maintenance.events_copy ON CLUSTER {cluster}
+# ENGINE = MergeTree 
+# PARTITION BY (toDate(created_at), name) 
+# ORDER BY (created_at, name)
+# AS SELECT name, created_at FROM events',
+```
+
 ### String functions
 [functions_str.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_str.py) module implements functions for string manipulation (or string operations). [concatWithSeparator](https://clickhouse.com/docs/sql-reference/functions/string-functions#concatWithSeparator) example:
 
