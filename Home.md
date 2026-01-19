@@ -73,54 +73,22 @@ qb.drop_partitions('events', ['2026-01-01', '2026-01-02'], 'raw', on_cluster='{c
 # ALTER TABLE raw.events ON CLUSTER {cluster} DROP PARTITION '2026-01-01', DROP PARTITION '2026-01-02'
 ```
 
-### String functions
-[functions_str.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_str.py) module implements functions for string manipulation (or string operations). [concatWithSeparator](https://clickhouse.com/docs/sql-reference/functions/string-functions#concatWithSeparator) example:
-
-```python
-from david8.expressions import val
-from david8_clickhouse.functions_str import concat_with_separator
-
-(
-    qb
-    .select(
-        concat_with_separator(
-            val('sep_'),
-            'col1',
-            1,
-            'col2',
-            0.5,
-            val('static_value')
-        ).as_('alias')
-    )
-    .from_table('table_name')
-).get_sql()
-# SELECT concatWithSeparator('sep_', col1, '1', col2, '0.5', 'static_value') AS alias FROM table_name
-```
-
-For other examples see [test_functions_str.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_str.py)
-
 ### [FINAL Modifier](https://clickhouse.com/docs/sql-reference/statements/select/from#final-modifier)
 
 ```python
 qb.select('name').from_table('events', final=True)  # SELECT name FROM events FINAL
 ```
 
-### Conditional Functions
+### Functions
 
-see [functions_conditional.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_conditional.py) module and [test_functions_conditional.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_conditional.py). `multiIf` example:
+| Description   |      Examples / Tests      |  module |
+|----------|:-------------:|------:|
+| `conditional` |  [test_functions_conditional.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_conditional.py) | [functions_conditional.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_conditional.py) |
+| `string` processing |  [test_functions_str.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_str.py) | [functions_str.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_str.py) |
+| `dictionaries` |  [test_functions_dict.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_dict.py) | [functions_dict.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_dict.py) |
+| `Dates and times` |  [test_functions_dates_times.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_dates_times.py) | [functions_dates_times.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_dates_times.py) |
 
-```python
-qb.select(multi_if(
-    (eq('status', 'unknown'), 'new_status'),
-    (eq('status', 'old_status'), val('legacy')),
-    else_='status',
-))
-# SELECT multiIf(status = %(p1)s, new_status, status = %(p2)s, 'legacy', status)
-# {'p1': 'unknown', 'p2': 'old_status'}
-```
 
 ### etc
-- Dictionaries functions - [test_functions_dict](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_dict.py)
-- Dates and times functions - [test_functions_dates_times](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_dates_times.py)
 - [test_cast](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_cast.py)
 - [Issues](https://github.com/d-ganchar/david8_clickhouse/issues) / [Milestones](https://github.com/d-ganchar/david8_clickhouse/milestones)
