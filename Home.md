@@ -27,9 +27,8 @@ query = (
     .from_table('table_name')
     .join(array_join('array_column'))
 )
-
-print(query.get_sql())
 # SELECT column, array_column FROM table_name ARRAY JOIN array_column
+
 query = (
     qb
     .select('column', 'array_column', 'array_column2')
@@ -39,9 +38,8 @@ query = (
         col('array_column2').as_('alias2'))
     )
 )
-
-print(query.get_sql())
-# SELECT column, array_column, array_column2 FROM table_name LEFT ARRAY JOIN array_column AS alias1, array_column2 AS alias2
+# SELECT column, array_column, array_column2 FROM table_name
+# LEFT ARRAY JOIN array_column AS alias1, array_column2 AS alias2
 ```
 
 ### [Create Table](https://clickhouse.com/docs/sql-reference/statements/create/table)
@@ -58,7 +56,6 @@ query = (qb
     .on_cluster('{cluster}')
     .engine('MergeTree')
 )
-
 # CREATE TABLE maintenance.events_copy ON CLUSTER {cluster}
 # ENGINE = MergeTree 
 # PARTITION BY (toDate(created_at), name) 
