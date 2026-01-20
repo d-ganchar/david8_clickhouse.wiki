@@ -60,7 +60,7 @@ query = (qb
 # ENGINE = MergeTree 
 # PARTITION BY (toDate(created_at), name) 
 # ORDER BY (created_at, name)
-# AS SELECT name, created_at FROM events',
+# AS SELECT name, created_at FROM events
 ```
 
 ### [Dropping Partitions](https://clickhouse.com/docs/managing-data/drop_partition)
