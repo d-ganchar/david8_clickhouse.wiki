@@ -88,4 +88,4 @@ qb.select('name').from_table('events', final=True)  # SELECT name FROM events FI
 
 ### etc
 - [test_cast](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_cast.py) and [tests](https://github.com/d-ganchar/david8_clickhouse/tree/main/tests)
-- [Issues](https://github.com/d-ganchar/david8_clickhouse/issues) / [Milestones](https://github.com/d-ganchar/david8_clickhouse/milestones)
+- [Issues](https://github.com/d-ganchar/david8_clickhouse/issues) / [Milestones](https://github.com/d-ganchar/david8_clickhouse/milestones) / [Releases](https://github.com/d-ganchar/david8_clickhouse/releases)
