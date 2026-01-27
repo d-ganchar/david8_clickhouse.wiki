@@ -72,7 +72,7 @@ print(query.get_sql())
 print(query.get_parameters())  # {'p1': 'v1'}
 ```
 
-**Implementations:**
+**Implementations**
 
 ### [ARRAY JOIN](https://clickhouse.com/docs/sql-reference/statements/select/array-join)
 
