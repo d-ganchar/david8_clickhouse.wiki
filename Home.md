@@ -1,4 +1,4 @@
-### Install:
+### Install
 
 ```bash
 $ pip install david8-clickhouse
