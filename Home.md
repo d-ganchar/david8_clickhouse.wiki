@@ -1,15 +1,75 @@
-To install:
+### Install:
 
 ```bash
 $ pip install david8-clickhouse
 ```
 
-To init ClickHouse query builder:
+### Query example
 
 ```python
+from david8.predicates import ne, ne_c
+from david8.expressions import col
+from david8.joins import left
+from david8.functions import count
 from david8_clickhouse import get_qb
+from david8_clickhouse.functions_dict import dict_get
 
 qb = get_qb()
+query = (
+    qb.with_(
+        (
+            'events',
+            qb.select(
+                'system_name',
+                dict_get('providers', 'name', 'provider_id').as_('provider_name'),
+                'day'
+            )
+            .from_table('legacy_events')
+            .where(ne('version', 'v1'))
+            .union(
+                qb
+                .select('name', 'provider', 'day')
+                .from_table('events_v2')
+                .where(ne_c('name', 'full_name'))
+            )
+        )
+    )
+    .select(
+        col('n.real_name').as_('name'),
+        col('e.provider_name').as_('provider_name'),
+        col('e.day').as_('day'),
+        count('*').as_('events_count')
+    )
+    .from_table('events', 'e')
+    .join(left().table('event_names').as_('n').using('system_name'))
+    .group_by('n.real_name', 'e.day', 'e.provider_name')
+    .order_by_desc('e.day')
+)
+
+print(query.get_sql())
+# WITH events AS (
+#    SELECT system_name,
+#           dictGet('providers', 'name', provider_id) AS provider_name,
+#           day
+#      FROM legacy_events
+#     WHERE version != %(p1)s
+#     UNION ALL
+#    SELECT name,
+#           provider,
+#           day
+#      FROM events_v2
+#     WHERE name != full_name
+# )
+# SELECT n.real_name AS name,
+#        e.provider_name AS provider_name,
+#        e.day AS day,
+#        count(*) AS events_count
+#   FROM events AS e
+#   LEFT JOIN event_names AS n USING (system_name)
+#  GROUP BY n.real_name, e.day, e.provider_name
+#  ORDER BY e.day DESC
+
+print(query.get_parameters())  # {'p1': 'v1'}
 ```
 
 **Implementations:**
