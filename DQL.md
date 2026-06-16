@@ -1,0 +1,33 @@
+### [ARRAY JOIN](https://clickhouse.com/docs/sql-reference/statements/select/array-join)
+
+```python
+from david8.expressions import col, val
+from david8_clickhouse import get_qb
+from david8_clickhouse.joins import array_join, left_array_join
+
+query = (
+    qb
+    .select('column', 'array_column')
+    .from_table('table_name')
+    .join(array_join('array_column'))
+)
+# SELECT column, array_column FROM table_name ARRAY JOIN array_column
+
+query = (
+    qb
+    .select('column', 'array_column', 'array_column2')
+    .from_table('table_name')
+    .join(left_array_join(
+        col('array_column').as_('alias1'),
+        col('array_column2').as_('alias2'))
+    )
+)
+# SELECT column, array_column, array_column2 FROM table_name
+# LEFT ARRAY JOIN array_column AS alias1, array_column2 AS alias2
+```
+
+### [FINAL Modifier](https://clickhouse.com/docs/sql-reference/statements/select/from#final-modifier)
+
+```python
+qb.select('name').from_table('events', final=True)  # SELECT name FROM events FINAL
+```
