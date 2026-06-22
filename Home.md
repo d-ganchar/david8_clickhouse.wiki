@@ -4,6 +4,8 @@
 $ pip install david8-clickhouse
 ```
 
+:bulb: [See](https://github.com/d-ganchar/david8/wiki/Quick-Start) how to enable logging and format SQL
+
 ### Query example
 
 ```python
