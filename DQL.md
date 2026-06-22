@@ -26,7 +26,7 @@ query = (
 # LEFT ARRAY JOIN array_column AS alias1, array_column2 AS alias2
 ```
 
-### FINAL Modifier
+### FINAL
 
 ```python
 qb.select('name').from_table('events', final=True)  # SELECT name FROM events FINAL
