@@ -1,4 +1,4 @@
-### [ARRAY JOIN](https://clickhouse.com/docs/sql-reference/statements/select/array-join)
+### ARRAY JOIN
 
 ```python
 from david8.expressions import col, val
@@ -26,18 +26,22 @@ query = (
 # LEFT ARRAY JOIN array_column AS alias1, array_column2 AS alias2
 ```
 
-### [FINAL Modifier](https://clickhouse.com/docs/sql-reference/statements/select/from#final-modifier)
+### FINAL Modifier
 
 ```python
 qb.select('name').from_table('events', final=True)  # SELECT name FROM events FINAL
 ```
 
+### SAMPLE
+
+```python
+qb.select('*').from_table('visits').sample(10000000)
+# SELECT * FROM visits SAMPLE 10000000
+
+qb.select('*').from_table('visits').sample(0.1, 0.5),
+# SELECT * FROM visits SAMPLE 0.1 OFFSET 0.5
+```
+
 ### Functions
 
-| Description   |      Examples / Tests      |  module |
-|----------|:-------------:|------:|
-| [conditional](https://clickhouse.com/docs/sql-reference/functions/conditional-functions) |  [test_functions_conditional.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_conditional.py) | [functions_conditional.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_conditional.py) |
-| [string](https://clickhouse.com/docs/sql-reference/functions/string-functions) |  [test_functions_str.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_str.py) | [functions_str.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_str.py) |
-| [dictionaries](https://clickhouse.com/docs/sql-reference/functions/ext-dict-functions) |  [test_functions_dict.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_dict.py) | [functions_dict.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_dict.py) |
-| [dates and times](https://clickhouse.com/docs/sql-reference/functions/date-time-functions) |  [test_functions_dates_times.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions_dates_times.py) | [functions_dates_times.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_dates_times.py) |
-| [table functions](https://clickhouse.com/docs/sql-reference/table-functions) | [test_table_functions.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_table_functions.py) | [functions_table.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions_table.py) |
+See [functions](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions.py), [test_agg_functions](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_agg_functions.py) and [test_functions](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions.py)
