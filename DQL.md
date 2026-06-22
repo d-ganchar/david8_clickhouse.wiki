@@ -35,11 +35,8 @@ qb.select('name').from_table('events', final=True)  # SELECT name FROM events FI
 ### SAMPLE
 
 ```python
-qb.select('*').from_table('visits').sample(10000000)
-# SELECT * FROM visits SAMPLE 10000000
-
-qb.select('*').from_table('visits').sample(0.1, 0.5),
-# SELECT * FROM visits SAMPLE 0.1 OFFSET 0.5
+qb.select('*').from_table('visits').sample(10000000) # SELECT * FROM visits SAMPLE 10000000
+qb.select('*').from_table('visits').sample(0.1, 0.5) # SELECT * FROM visits SAMPLE 0.1 OFFSET 0.5
 ```
 
 ### Functions
