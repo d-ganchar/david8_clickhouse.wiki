@@ -6,6 +6,8 @@ $ pip install david8-clickhouse
 
 :bulb: [See](https://github.com/d-ganchar/david8/wiki/Quick-Start) how to enable logging and format SQL
 
+:bulb: Use the [breaking change](https://github.com/d-ganchar/david8_clickhouse/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22breaking%20change%22) label to track backward-incompatible changes across future [releases](https://github.com/d-ganchar/david8_clickhouse/releases)
+
 ### Query example
 
 ```python
@@ -14,7 +16,7 @@ from david8.expressions import col
 from david8.joins import left
 from david8.functions import count
 from david8_clickhouse import get_qb
-from david8_clickhouse.functions_dict import dict_get
+from david8_clickhouse.functions import dict_get
 
 qb = get_qb()
 query = (
@@ -74,38 +76,11 @@ print(query.get_sql())
 print(query.get_parameters())  # {'p1': 'v1'}
 ```
 
-### [Create Table](https://clickhouse.com/docs/sql-reference/statements/create/table)
-
-```python
-query = (qb
-    .create_table_as(
-       qb.select('name', 'created_at').from_table('events'),
-       'events_copy',
-       'maintenance'
-    )
-    .order_by('created_at', 'name')
-    .partition_by(to_date('created_at'), 'name')
-    .on_cluster('{cluster}')
-    .engine('MergeTree')
-)
-# CREATE TABLE maintenance.events_copy ON CLUSTER {cluster}
-# ENGINE = MergeTree 
-# PARTITION BY (toDate(created_at), name) 
-# ORDER BY (created_at, name)
-# AS SELECT name, created_at FROM events
-```
-
-### [Dropping Partitions](https://clickhouse.com/docs/managing-data/drop_partition)
-
-```python
-qb.drop_partitions('events', ['2026-01-01', '2026-01-02'], 'raw', on_cluster='{cluster}')
-# ALTER TABLE raw.events ON CLUSTER {cluster} DROP PARTITION '2026-01-01', DROP PARTITION '2026-01-02'
-```
-
 See:
 - [DQL](https://github.com/d-ganchar/david8_clickhouse/wiki/DQL)
+- [DDL](https://github.com/d-ganchar/david8_clickhouse/wiki/DDL)
 
 ### Links
 - [test_cast](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_cast.py) and [tests](https://github.com/d-ganchar/david8_clickhouse/tree/main/tests)
-- [Issues](https://github.com/d-ganchar/david8_clickhouse/issues) / [Milestones](https://github.com/d-ganchar/david8_clickhouse/milestones) / [Releases](https://github.com/d-ganchar/david8_clickhouse/releases)
+- [Issues](https://github.com/d-ganchar/david8_clickhouse/issues) / [Milestones](https://github.com/d-ganchar/david8_clickhouse/milestones)
 - [david8](https://github.com/d-ganchar/david8/wiki) Wiki
