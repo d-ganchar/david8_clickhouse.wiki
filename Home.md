@@ -1,7 +1,13 @@
-### Install
+### Install and Initialization
 
 ```bash
 $ pip install david8-clickhouse
+```
+
+```python
+from david8_clickhouse import get_qb
+
+qb = get_qb()
 ```
 
 :bulb: [See](https://github.com/d-ganchar/david8/wiki/Quick-Start) how to enable logging and format SQL
