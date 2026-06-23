@@ -12,7 +12,11 @@ query = (
     .join(array_join('array_column'))
 )
 # SELECT column, array_column FROM table_name ARRAY JOIN array_column
+```
 
+### LEFT ARRAY JOIN
+
+```python
 query = (
     qb
     .select('column', 'array_column', 'array_column2')
