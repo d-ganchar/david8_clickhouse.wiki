@@ -90,3 +90,19 @@ See:
 - [test_cast](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_cast.py) and [tests](https://github.com/d-ganchar/david8_clickhouse/tree/main/tests)
 - [Issues](https://github.com/d-ganchar/david8_clickhouse/issues) / [Milestones](https://github.com/d-ganchar/david8_clickhouse/milestones)
 - [david8](https://github.com/d-ganchar/david8/wiki) Wiki
+
+### Package Structure
+```bash
+├── core                     # core extension
+├── functions_conditional.py # Deprecated since 0.7.0b1, will be removed in 0.1.0. Use functions.py
+├── functions_dates_times.py # Deprecated since 0.7.0b1, will be removed in 0.1.0. Use functions.py
+├── functions_dict.py        # Deprecated since 0.7.0b1, will be removed in 0.1.0. Use functions.py
+├── functions_str.py         # Deprecated since 0.7.0b1, will be removed in 0.1.0. Use functions.py
+├── functions_table.py       # Deprecated since 0.7.0b1, will be removed in 0.1.0. Use functions.py
+# public API
+├── cast_types.py            # clickhouse types: UInt64, float64...
+├── functions.py             # clickhouse functions: s3(), parse_datetime_best_effort()...
+├── joins.py                 # clickhouse joins: array_join(), left_array_join()...
+├── input_output_formats.py  # clickhouse formats: TAB_SEPARATED, JSON_EACH_ROW...
+└── protocols
+```
