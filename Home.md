@@ -85,6 +85,7 @@ print(query.get_parameters())  # {'p1': 'v1'}
 See:
 - [DQL](https://github.com/d-ganchar/david8_clickhouse/wiki/DQL)
 - [DDL](https://github.com/d-ganchar/david8_clickhouse/wiki/DDL)
+- [Manipulating Partitions](https://github.com/d-ganchar/david8_clickhouse/wiki/Manipulating-Partitions)
 
 ### Links
 - [test_cast](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_cast.py) and [tests](https://github.com/d-ganchar/david8_clickhouse/tree/main/tests)
