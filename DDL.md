@@ -18,10 +18,3 @@ query = (qb
 # ORDER BY (created_at, name)
 # AS SELECT name, created_at FROM events
 ```
-
-### DROP PARTITION
-
-```python
-qb.drop_partitions('events', ['2026-01-01', '2026-01-02'], 'raw', on_cluster='{cluster}')
-# ALTER TABLE raw.events ON CLUSTER {cluster} DROP PARTITION '2026-01-01', DROP PARTITION '2026-01-02'
-```
