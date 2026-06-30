@@ -18,7 +18,7 @@ qb = get_qb()
 
 ```python
 from david8.predicates import ne, ne_c
-from david8.expressions import col
+from david8.expressions import col, desc as d
 from david8.joins import left
 from david8.functions import count
 from david8_clickhouse import get_qb
@@ -53,7 +53,7 @@ query = (
     .from_table('events', 'e')
     .join(left().table('event_names').as_('n').using('system_name'))
     .group_by('n.real_name', 'e.day', 'e.provider_name')
-    .order_by_desc('e.day')
+    .order_by(d('e.day'))
 )
 
 print(query.get_sql())
