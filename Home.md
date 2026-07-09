@@ -10,7 +10,7 @@ from david8_clickhouse import get_qb
 qb = get_qb()
 ```
 
-:bulb: [See](https://github.com/d-ganchar/david8/wiki/Quick-Start) how to enable logging and format SQL
+:bulb: [See](https://github.com/d-ganchar/david8/wiki/Quick-Start) **core API** and how to enable logging and format SQL
 
 :bulb: Use the [breaking change](https://github.com/d-ganchar/david8_clickhouse/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22breaking%20change%22) label to track backward-incompatible changes across future [releases](https://github.com/d-ganchar/david8_clickhouse/releases)
 
