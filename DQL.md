@@ -55,4 +55,4 @@ qb.select('*').from_table('tbl').limit_by('col1', limit=10, offset=50).limit(100
 
 ### Functions
 
-See [functions](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions.py), [test_agg_functions](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_agg_functions.py) and [test_functions](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions.py)
+See [functions](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions.py) and [test_functions](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions.py)
