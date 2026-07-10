@@ -89,7 +89,7 @@ qb.select('*').from_table('tbl').limit_by('col1', limit=10, offset=50).limit(100
 
 ### Functions
 
-:bulb: See available [functions](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions.py), [test_functions](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions.py) and [test_table_functions.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_table_functions.py)
+:bulb: See available [functions](https://github.com/d-ganchar/david8_clickhouse/blob/main/david8_clickhouse/functions.py). Tests and use cases:  [test_functions](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_functions.py), [test_table_functions.py](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_table_functions.py)
 
 example:
 
