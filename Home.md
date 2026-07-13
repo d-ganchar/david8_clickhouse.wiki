@@ -1,18 +1,4 @@
-### Install and Initialization
-
-```bash
-$ pip install david8-clickhouse
-```
-
-```python
-from david8_clickhouse import get_qb
-
-qb = get_qb()
-```
-
-:bulb: [See](https://github.com/d-ganchar/david8/wiki/Quick-Start) **core API** and how to enable logging and format SQL
-
-:bulb: Use the [breaking change](https://github.com/d-ganchar/david8_clickhouse/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22breaking%20change%22) label to track backward-incompatible changes across future [releases](https://github.com/d-ganchar/david8_clickhouse/releases)
+Use the [breaking change](https://github.com/d-ganchar/david8_clickhouse/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22breaking%20change%22) label to track backward-incompatible changes across future [releases](https://github.com/d-ganchar/david8_clickhouse/releases)
 
 ### Query example
 
@@ -82,14 +68,11 @@ print(query.get_sql())
 print(query.get_parameters())  # {'p1': 'v1'}
 ```
 
-See:
-- [DQL](https://github.com/d-ganchar/david8_clickhouse/wiki/DQL)
-- [DDL](https://github.com/d-ganchar/david8_clickhouse/wiki/DDL)
-- [Manipulating Partitions](https://github.com/d-ganchar/david8_clickhouse/wiki/Manipulating-Partitions)
+See [docs](https://d-ganchar.github.io/david8/)
 
 ### Links
 - [test_cast](https://github.com/d-ganchar/david8_clickhouse/blob/main/tests/test_cast.py) and [tests](https://github.com/d-ganchar/david8_clickhouse/tree/main/tests)
-- [Issues](https://github.com/d-ganchar/david8_clickhouse/issues) / [Milestones](https://github.com/d-ganchar/david8_clickhouse/milestones)
+- [Milestones](https://github.com/d-ganchar/david8_clickhouse/milestones)
 - [david8](https://github.com/d-ganchar/david8/wiki) Wiki
 
 ### Package Structure
